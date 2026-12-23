@@ -35,6 +35,7 @@ index a8d71344..569b77ec 100644
 +	export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && \
 +	bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_CURRENT) -- $(TEST_ENVOY_TARGET)
 +	if [ -n "$(E2E_TEST_TARGETS)" ]; then \
+@@ -112,17 +122,17 @@
 {{{- else }}}
 @@ -84,9 +93,10 @@ gen-check:
  	@scripts/gen-testdata.sh -c
@@ -48,9 +49,9 @@ index a8d71344..569b77ec 100644
  	fi
  	if [ -n "$(E2E_TEST_TARGETS)" ]; then \
 	  env ENVOY_DEBUG=$(TEST_ENVOY_DEBUG) ENVOY_PATH=$(shell bazel $(BAZEL_STARTUP_ARGS) info $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_CURRENT) bazel-bin)/envoy $(E2E_TEST_ENVS) GO111MODULE=on go test -timeout 30m $(E2E_TEST_FLAGS) $(E2E_TEST_TARGETS); \
-{{{- end }}}
-@@ -112,17 +122,17 @@
- test_release:
+@@ -111,18 +121,18 @@ lint: lint-copyright-banner format-go lint-go tidy-go lint-scripts gen-extension
+ 
+{{{ end }}} test_release:
  ifeq "$(shell uname -m)" "x86_64"
 -	export BAZEL_BUILD_ARGS="$(BAZEL_BUILD_ARGS)" && ./scripts/release-binary.sh
 +	export PATH=$(PATH) CC=$(CC) CXX=$(CXX) export BAZEL_BUILD_ARGS="$(BAZEL_BUILD_ARGS)" && ./scripts/release-binary.sh
